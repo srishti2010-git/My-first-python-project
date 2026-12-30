@@ -164,10 +164,12 @@ chatbot()'''
 
 
 # Importing random module 
-import random
+'''import random
 
 # Function to generate chatbot responses
 def get_response(user_message):
+    """ Return an appropriate response based on user input."""
+
     if user_message == "hello":
         responses = ["Hi there!", "Hey!", "Hello! How are you?"]
         return random.choice(responses)
@@ -206,7 +208,7 @@ def chatbot():
 
     while True:
 
-        user_message = input("You: ").lower().strip()
+        user_message = input("You: ").lower().strip().rstrip("!?.,")
 
         response = get_response(user_message)
 
@@ -216,5 +218,66 @@ def chatbot():
             break
 
 
-chatbot()
+chatbot()'''
+
+
+
+# Importing random module
+import random
+
+
+# Function to generate chatbot responses
+def get_response(user_message):
+    """Return a response based on user input."""
+
+    if user_message == "hello":
+        responses = ["Hi there!", "Hey!", "Hello! How are you?"]
+        return random.choice(responses)
+
+    elif user_message == "hi":
+        return "Hey! How are you?"
+
+    elif user_message == "how are you":
+        return "I'm doing great!"
+
+    elif user_message == "what is your name":
+        return "My name is PyBot!"
+
+    elif user_message == "what can you do":
+        return "I can answer basic greetings and simple questions!"
+
+    elif user_message == "thank you":
+        return "You're welcome!"
+
+    elif user_message == "who created you":
+        return "I was created as a Python project."
+
+    elif user_message == "tell me a joke":
+        return "Why do programmers prefer dark mode? Because light attracts bugs!"
+
+    elif user_message == "bye":
+        return "Goodbye! Have a nice day!"
+
+    else:
+        return "Sorry, I don't understand that."
+
+
+# Main chatbot function
+def chatbot():
+    print("Hello! I am PyBot.")
+
+    while True:
+        user_message = input("You: ").lower().strip().rstrip("!?.,")
+        response = get_response(user_message)
+
+        print("PyBot:", response)
+
+        if user_message == "bye":
+            break
+
+
+# Start the chatbot
+if __name__ == "__main__":
+    chatbot()
+
 
